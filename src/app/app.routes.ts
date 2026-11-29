@@ -26,6 +26,10 @@ export const routes: Routes = [
         redirectTo: 'home',
         pathMatch: 'full',
       },
+      {
+        path: 'workspaces',
+        loadChildren: () => import('./features/workspaces/workspaces.routes').then((m) => m.workspacesRoutes),
+      }
     ],
   },
 ];

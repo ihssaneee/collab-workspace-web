@@ -1,0 +1,46 @@
+<div class="mx-auto flex max-w-5xl flex-col gap-8 p-6">
+  <header class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-3xl font-bold tracking-tight text-white">Your workspaces</h1>
+      <p class="mt-1.5 text-muted-foreground">Pick up where you left off, or start something new.</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <input 
+        hlmInput 
+        #search 
+        type="search" 
+        class="w-64 rounded-md py-5 bg-slate-900/60 border-slate-800 text-sm focus-visible:ring-1 focus-visible:ring-indigo-500" 
+        placeholder="Search workspaces" 
+        aria-label="Search workspaces" 
+      />
+      <button hlmBtn type="button" class=" py-5 bg-indigo-600 hover:bg-indigo-500 text-white font-medium">
+        <svg lucidePlus class="mr-2 size-4"></svg>
+        New workspace
+      </button>
+    </div>
+  </header>
+
+  @if (isLoading()) {
+    <p class="text-muted-foreground">Loading workspaces…</p>
+  } @else if (error()) {
+    <div class="flex items-center gap-4">
+      <p class="text-destructive">Couldn't load your workspaces.</p>
+      <button hlmBtn variant="outline" type="button" (click)="loadWorkspaces()">Try again</button>
+    </div>
+  } @else {
+    <section class="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-5">
+      @for (workspace of workspaces(); track workspace.id) {
+        <app-workspace-card [workspace]="workspace" />
+      }
+
+      <button 
+        type="button" 
+        class="flex  flex-col items-center justify-center rounded-xl border border-dashed border-slate-800 bg-slate-950/30 p-6 text-muted-foreground transition-colors hover:border-slate-700 hover:bg-slate-800 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-indigo-500"
+      >
+        <svg lucidePlus class="mb-2 size-6 text-slate-400"></svg>
+        <span class="text-sm font-medium">Create workspace</span>
+      </button>
+    </section>
+  }
+</div>
