@@ -1,5 +1,3 @@
-/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
-/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
 {
   "compileOnSave": false,
   "compilerOptions": {
@@ -13,7 +11,15 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "paths": {
+      "@spartan-ng/helm/button": ["./src/app/shared/components/button/src/index.ts"],
+      "@spartan-ng/helm/utils": ["./src/app/shared/components/utils/src/index.ts"],
+      "@spartan-ng/helm/input": ["./src/app/shared/components/input/src/index.ts"],
+      "@spartan-ng/helm/badge": ["./src/app/shared/components/badge/src/index.ts"],
+      "@spartan-ng/helm/card": ["./src/app/shared/components/card/src/index.ts"],
+      "@spartan-ng/helm/separator": ["./src/app/shared/components/separator/src/index.ts"]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

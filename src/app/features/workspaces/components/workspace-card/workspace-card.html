@@ -1,0 +1,30 @@
+<hlm-card class="rounded-xl border-slate-800 bg-slate-900">
+  <hlm-card-header>
+    <h3 hlmCardTitle class="text-base text-white">
+      {{ workspace().name }}
+    </h3>
+
+    <p hlmCardDescription class="text-xs text-slate-400 pt-2">
+      Edited {{ workspace().updatedAt | timeAgo }}
+    </p>
+
+    <div hlmCardAction>
+      <span hlmBadge class="bg-indigo-500/20 text-indigo-300">
+        {{ workspace().currentUserRole }}
+      </span>
+    </div>
+  </hlm-card-header>
+
+  <div hlmCardContent class="flex gap-1.5">
+    @for (member of workspace().members | slice:0:2; track member.id) {
+      <span class="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-600 text-[10px] font-bold text-white">
+        {{member.nickname.at(0)?.toUpperCase()}}
+      </span>
+    }
+     @if (workspace().totalMembers > 2) {
+    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-slate-700 text-[10px] font-semibold text-slate-200">
+      +{{ workspace().totalMembers - 2 }}
+    </span>
+  }
+  </div>
+</hlm-card>

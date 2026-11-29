@@ -13,6 +13,7 @@ import { CurrentUser } from '../models/current-user.model';
 })
 export class AuthService {
   private http = inject(HttpClient);
+  private readonly apiUrl = `${environment.api}/auth`;
 
   private accessToken = signal<string | null>(null);
   readonly currentUser = signal<CurrentUser | null>(null); 
@@ -20,7 +21,7 @@ export class AuthService {
 
   login(credentials: LoginRequest): Observable<LoginResponse> {
     return this.http
-      .post<LoginResponse>(`${environment.api}/auth/login`, credentials, {
+      .post<LoginResponse>(`${this.apiUrl}/login`, credentials, {
         withCredentials: true,
       })
       .pipe(
@@ -31,7 +32,7 @@ export class AuthService {
   }
 
   register(request: RegisterRequest): Observable<RegisterResponse> {
-    return this.http.post<RegisterResponse>(`${environment.api}/auth/register`, request);
+    return this.http.post<RegisterResponse>(`${this.apiUrl}/register`, request);
   }
 
   getAccessToken(): string | null {
@@ -39,7 +40,7 @@ export class AuthService {
   }
 
   getMe(): Observable<CurrentUser> {
-    return this.http.get<CurrentUser>(`${environment.api}/auth/me`)
+    return this.http.get<CurrentUser>(`${this.apiUrl}/me`)
     .pipe(
       tap((user) => {
         this.currentUser.set(user);
@@ -53,7 +54,7 @@ export class AuthService {
     }
 
     const refresh$ = this.http
-      .post<LoginResponse>(`${environment.api}/auth/refresh`, {}, { withCredentials: true })
+      .post<LoginResponse>(`${this.apiUrl}/refresh`, {}, { withCredentials: true })
       .pipe(
         tap((response) => {
           this.accessToken.set(response.accessToken);
